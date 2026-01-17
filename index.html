@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seron Enterprises | Premium LED Solutions</title>
+    <meta name="description" content="Seron Enterprises - Thodupuzha's leading wholesaler of LED lights, electricals, and premium lighting solutions.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#FFD700',
+                            dark: '#0B0C10',
+                            gray: '#1F2833',
+                            cyan: '#66FCF1',
+                            blue: '#45A29E',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, boxShadow: '0 0 20px #66FCF1' },
+                            '50%': { opacity: .7, boxShadow: '0 0 10px #66FCF1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(50px)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0C10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #45A29E;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #66FCF1;
+        }
+
+        .glass-card {
+            background: rgba(31, 40, 51, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(102, 252, 241, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: #66FCF1;
+            box-shadow: 0 10px 30px -10px rgba(102, 252, 241, 0.3);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(102, 252, 241, 0.5);
+        }
+
+        .hero-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(102, 252, 241, 0.15) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        .loader {
+            border: 4px solid #1F2833;
+            border-top: 4px solid #66FCF1;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 20s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-sans overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark transition-opacity duration-500">
+        <div class="flex flex-col items-center">
+            <div class="loader mb-4"></div>
+            <h2 class="text-brand-cyan text-xl font-display tracking-widest animate-pulse">SERON ENTERPRISES</h2>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 bg-brand-dark/90 backdrop-blur-md border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-blue to-brand-cyan flex items-center justify-center shadow-[0_0_15px_rgba(102,252,241,0.5)] group-hover:scale-110 transition-transform">
+                        <i class="fas fa-lightbulb text-brand-dark text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-display font-bold text-white tracking-wider group-hover:text-brand-cyan transition-colors">SERON</span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-brand-cyan transition-colors font-medium relative group">
+                        Home
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-cyan transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#products" class="nav-link text-gray-300 hover:text-brand-cyan transition-colors font-medium relative group">
+                        Products
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-cyan transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="nav-link text-gray-300 hover:text-brand-cyan transition-colors font-medium relative group">
+                        About Us
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-cyan transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="px-6 py-2 bg-transparent border border-brand-cyan text-brand-cyan rounded-full hover:bg-brand-cyan hover:text-brand-dark transition-all duration-300 font-bold shadow-[0_0_10px_rgba(102,252,241,0.2)] hover:shadow-[0_0_20px_rgba(102,252,241,0.6)]">
+                        Get Quote
+                    </a>
+                </div>
+
+                <!-- Mobile Button -->
+                <button class="md:hidden text-white text-2xl" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-gray/95 backdrop-blur-lg absolute w-full border-b border-white/10 z-50">
+            <div class="px-6 py-4 flex flex-col space-y-4 shadow-2xl">
+                <a href="#home" class="text-white hover:text-brand-cyan" onclick="toggleMenu()">Home</a>
+                <a href="#products" class="text-white hover:text-brand-cyan" onclick="toggleMenu()">Products</a>
+                <a href="#about" class="text-white hover:text-brand-cyan" onclick="toggleMenu()">About</a>
+                <a href="#contact" class="text-brand-cyan font-bold" onclick="toggleMenu()">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen relative flex items-center pt-20 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-brand-dark hero-pattern opacity-30"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-brand-blue/20 rounded-full blur-[100px] animate-float"></div>
+        <div class="absolute bottom-20 left-0 w-72 h-72 bg-brand-cyan/10 rounded-full blur-[80px] animate-float" style="animation-delay: 2s;"></div>
+
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div class="text-left space-y-6 reveal active">
+                <div class="inline-block px-4 py-1 rounded-full border border-brand-cyan/30 bg-brand-cyan/10 text-brand-cyan text-sm font-semibold mb-2">
+                    <i class="fas fa-star mr-2 text-yellow-400"></i> Idukki's #1 Lighting Wholesaler
+                </div>
+                <h1 class="text-5xl md:text-7xl font-display font-bold leading-tight">
+                    Lighting Up <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-blue text-glow">Your World</span>
+                </h1>
+                <p class="text-gray-400 text-lg md:text-xl max-w-lg leading-relaxed">
+                    Discover premium LED solutions for home, office, and industry. From Havells to Syska, we bring the brightest brands to Thodupuzha.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#products" class="px-8 py-4 bg-brand-cyan text-brand-dark rounded-lg font-bold hover:scale-105 transition-transform shadow-[0_0_20px_rgba(102,252,241,0.4)] flex items-center justify-center">
+                        Explore Products <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="tel:+919447314393" class="px-8 py-4 bg-white/5 border border-white/10 text-white rounded-lg font-bold hover:bg-white/10 transition-colors flex items-center justify-center backdrop-blur-sm">
+                        <i class="fas fa-phone-alt mr-2 text-brand-cyan"></i> +91 94473 14393
+                    </a>
+                </div>
+                <div class="pt-8 flex items-center space-x-8 text-gray-500 text-sm font-medium">
+                    <div class="flex items-center"><i class="fas fa-check-circle text-brand-cyan mr-2"></i> Wholesale Prices</div>
+                    <div class="flex items-center"><i class="fas fa-check-circle text-brand-cyan mr-2"></i> Premium Quality</div>
+                    <div class="flex items-center"><i class="fas fa-check-circle text-brand-cyan mr-2"></i> 200+ Products</div>
+                </div>
+            </div>
+            
+            <div class="relative hidden md:block reveal" style="transition-delay: 0.2s;">
+                <!-- Abstract 3D Representation of Lights -->
+                <div class="relative w-full h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Modern Lighting" class="absolute top-10 right-10 w-64 h-80 object-cover rounded-2xl shadow-2xl z-10 border border-white/10 animate-float">
+                    <img src="https://images.unsplash.com/photo-1540932296774-7097e2741913?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="LED Bulb" class="absolute bottom-20 left-10 w-60 h-60 object-cover rounded-full shadow-[0_0_50px_rgba(102,252,241,0.3)] z-20 border-4 border-brand-dark animate-float" style="animation-delay: -3s;">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-brand-gray/80 backdrop-blur-xl p-6 rounded-2xl border border-brand-cyan/20 z-30 shadow-2xl text-center">
+                        <div class="text-3xl font-bold text-white mb-1">10+</div>
+                        <div class="text-brand-cyan text-xs uppercase tracking-widest">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Marquee -->
+    <div class="bg-brand-gray border-y border-white/5 py-8 overflow-hidden relative z-20">
+        <div class="flex space-x-16 animate-marquee whitespace-nowrap min-w-full items-center">
+            <!-- Brand Items (Repeated for seamless loop) -->
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">HAVELLS</span>
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">SYSKA</span>
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">POLYCAB</span>
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">PHILIPS</span>
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">AMPLO</span>
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">JAGUAR</span>
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">EPISTAR</span>
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">CITIZEN</span>
+             <!-- Duplicate for loop -->
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">HAVELLS</span>
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">SYSKA</span>
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">POLYCAB</span>
+            <span class="text-2xl font-display font-bold text-gray-500 hover:text-white transition-colors cursor-default">PHILIPS</span>
+        </div>
+    </div>
+
+    <!-- Features / Why Us -->
+    <section id="about" class="py-24 bg-brand-dark relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-display font-bold mb-4">Why Choose <span class="text-brand-cyan">Seron?</span></h2>
+                <div class="w-20 h-1 bg-brand-cyan mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-400">Established in 2013, we have been the beacon of quality in Idukki, providing state-of-the-art lighting solutions for over a decade.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group reveal">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-brand-blue/10 rounded-full group-hover:bg-brand-cyan/20 transition-colors"></div>
+                    <i class="fas fa-medal text-4xl text-brand-cyan mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3 font-display">Premium Quality</h3>
+                    <p class="text-gray-400 text-sm">We deal only with certified, high-grade brands to ensure longevity and brightness for your spaces.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group reveal" style="transition-delay: 0.2s;">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-brand-blue/10 rounded-full group-hover:bg-brand-cyan/20 transition-colors"></div>
+                    <i class="fas fa-tags text-4xl text-brand-cyan mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3 font-display">Wholesale Prices</h3>
+                    <p class="text-gray-400 text-sm">Get the best market rates whether you are buying for a single home or a massive construction project.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group reveal" style="transition-delay: 0.4s;">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-brand-blue/10 rounded-full group-hover:bg-brand-cyan/20 transition-colors"></div>
+                    <i class="fas fa-headset text-4xl text-brand-cyan mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3 font-display">Expert Support</h3>
+                    <p class="text-gray-400 text-sm">Our team, led by Roni Thomas, provides personalized guidance to help you choose the right lights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Showcase -->
+    <section id="products" class="py-24 bg-gradient-to-b from-brand-dark to-brand-gray relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold mb-2">Our <span class="text-brand-cyan">Collection</span></h2>
+                    <p class="text-gray-400">Brilliant solutions for every corner.</p>
+                </div>
+                <a href="tel:+919447314393" class="hidden md:inline-block text-brand-cyan hover:text-white transition-colors mt-4 md:mt-0 font-medium">
+                    Download Full Catalogue <i class="fas fa-download ml-2"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product Card 1 -->
+                <div class="group relative bg-brand-dark rounded-2xl overflow-hidden border border-white/5 hover:border-brand-cyan/50 transition-all duration-300 reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1558525032-1b15c2d6f787?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Panel Light" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>
+                        <span class="absolute top-4 left-4 bg-brand-cyan text-brand-dark text-xs font-bold px-3 py-1 rounded-full">Bestseller</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">LED Panel Lights</h3>
+                        <p class="text-gray-400 text-sm mb-4">Slim, efficient round & square panels. Available in 8W, 15W, 22W variants.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-brand-cyan font-bold">From ₹200</span>
+                            <button class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-cyan hover:text-brand-dark flex items-center justify-center transition-colors">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="group relative bg-brand-dark rounded-2xl overflow-hidden border border-white/5 hover:border-brand-cyan/50 transition-all duration-300 reveal" style="transition-delay: 0.1s;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1563273941-ce1e2277d544?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Spot Light" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Track & Spot Lights</h3>
+                        <p class="text-gray-400 text-sm mb-4">Focus lighting for showrooms and modern homes. 360° adjustable rotation.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-brand-cyan font-bold">From ₹300</span>
+                            <button class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-cyan hover:text-brand-dark flex items-center justify-center transition-colors">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="group relative bg-brand-dark rounded-2xl overflow-hidden border border-white/5 hover:border-brand-cyan/50 transition-all duration-300 reveal" style="transition-delay: 0.2s;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1572297787491-03463836d932?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Decorative Light" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>
+                        <span class="absolute top-4 left-4 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full">New Arrival</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Fancy Chandeliers</h3>
+                        <p class="text-gray-400 text-sm mb-4">Elegant decorative pieces to add luxury to your living rooms.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-brand-cyan font-bold">From ₹3,000</span>
+                            <button class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-cyan hover:text-brand-dark flex items-center justify-center transition-colors">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="group relative bg-brand-dark rounded-2xl overflow-hidden border border-white/5 hover:border-brand-cyan/50 transition-all duration-300 reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1617103996702-96ff29b1c467?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Flood Light" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Outdoor Flood Lights</h3>
+                        <p class="text-gray-400 text-sm mb-4">Waterproof IP65 rated lights for gardens, gates, and industrial use.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-brand-cyan font-bold">From ₹750</span>
+                            <button class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-cyan hover:text-brand-dark flex items-center justify-center transition-colors">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Product Card 5 -->
+                 <div class="group relative bg-brand-dark rounded-2xl overflow-hidden border border-white/5 hover:border-brand-cyan/50 transition-all duration-300 reveal" style="transition-delay: 0.1s;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1549410148-52b310d5403c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Bulb" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Smart LED Bulbs</h3>
+                        <p class="text-gray-400 text-sm mb-4">Energy efficient bulbs in 5W, 9W, 12W with cool daylight options.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-brand-cyan font-bold">From ₹60</span>
+                            <button class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-cyan hover:text-brand-dark flex items-center justify-center transition-colors">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Product Card 6 -->
+                 <div class="group relative bg-brand-dark rounded-2xl overflow-hidden border border-white/5 hover:border-brand-cyan/50 transition-all duration-300 reveal" style="transition-delay: 0.2s;">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Strip Light" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">COB & Profile Lights</h3>
+                        <p class="text-gray-400 text-sm mb-4">Architectural lighting solutions for modern interiors and false ceilings.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-brand-cyan font-bold">From ₹200</span>
+                            <button class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-cyan hover:text-brand-dark flex items-center justify-center transition-colors">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-500 mb-4">Don't see what you're looking for?</p>
+                <a href="https://wa.me/919447314393" target="_blank" class="inline-flex items-center text-brand-cyan border-b border-brand-cyan pb-1 hover:text-white hover:border-white transition-colors">
+                    Chat with us on WhatsApp <i class="fab fa-whatsapp ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-brand-dark border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <h4 class="text-4xl font-display font-bold text-white mb-2 counter" data-target="200">0</h4>
+                    <p class="text-gray-500 text-sm uppercase tracking-wider">Happy Clients</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <h4 class="text-4xl font-display font-bold text-white mb-2 counter" data-target="1500">0</h4>
+                    <p class="text-gray-500 text-sm uppercase tracking-wider">Products Sold</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <h4 class="text-4xl font-display font-bold text-white mb-2 counter" data-target="10">0</h4>
+                    <p class="text-gray-500 text-sm uppercase tracking-wider">Years Active</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.3s;">
+                    <h4 class="text-4xl font-display font-bold text-white mb-2 counter" data-target="50">0</h4>
+                    <p class="text-gray-500 text-sm uppercase tracking-wider">Partner Brands</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section id="contact" class="py-0 flex flex-col md:flex-row h-auto md:h-[600px] relative">
+        <!-- Map Side -->
+        <div class="w-full md:w-1/2 h-[400px] md:h-full relative filter grayscale hover:grayscale-0 transition-all duration-500">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.566373763784!2d76.7119!3d9.8950!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b07c46f6262961d%3A0xc6823c91d4411136!2sThodupuzha%20Private%20Bus%20Stand!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <div class="absolute inset-0 bg-brand-dark/20 pointer-events-none"></div>
+        </div>
+
+        <!-- Info Side -->
+        <div class="w-full md:w-1/2 bg-brand-gray/50 backdrop-blur-xl p-12 flex flex-col justify-center border-l border-white/5">
+            <div class="max-w-md mx-auto w-full reveal">
+                <h2 class="text-4xl font-display font-bold mb-6">Visit <span class="text-brand-cyan">Us</span></h2>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-cyan/10 flex items-center justify-center shrink-0">
+                            <i class="fas fa-map-marker-alt text-brand-cyan"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Seron Enterprises</h4>
+                            <p class="text-gray-400">St. Sebastian's Church Building,<br>Pala Road, Near Pvt Bus Stand,<br>Thodupuzha, Idukki - 685584</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-cyan/10 flex items-center justify-center shrink-0">
+                            <i class="fas fa-phone text-brand-cyan"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Call Us</h4>
+                            <a href="tel:+919447314393" class="text-gray-400 hover:text-white transition-colors block">+91 94473 14393</a>
+                            <a href="tel:+918044566912" class="text-gray-400 hover:text-white transition-colors block">+91 804 456 6912</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-cyan/10 flex items-center justify-center shrink-0">
+                            <i class="fas fa-envelope text-brand-cyan"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Email</h4>
+                            <a href="mailto:seronlights@gmail.com" class="text-gray-400 hover:text-white transition-colors">seronlights@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-white/10">
+                    <p class="text-gray-500 mb-4">Opening Hours</p>
+                    <div class="flex justify-between text-gray-300 text-sm">
+                        <span>Mon - Sat</span>
+                        <span>09:30 AM - 07:30 PM</span>
+                    </div>
+                    <div class="flex justify-between text-gray-500 text-sm mt-1">
+                        <span>Sunday</span>
+                        <span>Closed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark border-t border-white/5 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-blue to-brand-cyan flex items-center justify-center">
+                            <i class="fas fa-lightbulb text-brand-dark text-sm"></i>
+                        </div>
+                        <span class="text-xl font-display font-bold text-white tracking-wider">SERON</span>
+                    </div>
+                    <p class="text-gray-500 max-w-sm mb-6">Illuminating Idukki with premium electrical solutions since 2013. Your trusted partner for quality lighting.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand-cyan hover:text-brand-dark transition-all"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand-cyan hover:text-brand-dark transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand-cyan hover:text-brand-dark transition-all"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-500">
+                        <li><a href="#home" class="hover:text-brand-cyan transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-brand-cyan transition-colors">About Us</a></li>
+                        <li><a href="#products" class="hover:text-brand-cyan transition-colors">Products Catalogue</a></li>
+                        <li><a href="#contact" class="hover:text-brand-cyan transition-colors">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Newsletter</h4>
+                    <p class="text-gray-500 text-sm mb-4">Subscribe for latest lighting trends and offers.</p>
+                    <form onsubmit="event.preventDefault();" class="flex">
+                        <input type="email" placeholder="Your Email" class="bg-white/5 border border-white/10 rounded-l-lg px-4 py-2 text-white outline-none focus:border-brand-cyan w-full text-sm">
+                        <button class="bg-brand-cyan text-brand-dark px-4 py-2 rounded-r-lg font-bold hover:bg-white transition-colors"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/5 pt-8 text-center text-gray-600 text-sm">
+                <p>&copy; 2024 Seron Enterprises. All rights reserved. Designed with <i class="fas fa-heart text-red-500"></i> by JJ Coders.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.classList.add('opacity-0');
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg', 'bg-brand-dark/95');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-brand-dark/95');
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+
+        // Number Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target + (target > 100 ? '+' : '+');
+                    }
+                };
+                
+                // Use Intersection Observer to trigger only when visible
+                const observer = new IntersectionObserver((entries) => {
+                    if(entries[0].isIntersecting) {
+                        updateCount();
+                        observer.disconnect();
+                    }
+                });
+                observer.observe(counter);
+            });
+        }
+        animateCounters();
+    </script>
+</body>
+</html>
